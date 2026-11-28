@@ -1,3 +1,11 @@
+## [1.4.0] - 2026-11-28
+
+### Added
+- Components (`Utilities`): `Trigger` (enter/exit events with filters, rigidbodies inside, `ContainsPoint`), `Billboard` (face camera position or match camera forward, per-axis locks), `RaycastFinalPoint` (moves a target to where a forward ray hits). Script GUIDs match the copies in CrimeGame, CoopHorror and LooterSurvivalHorror, so scenes keep their references when those copies are deleted.
+- Extensions (`Utilities.Extensions`): `AudioSource.InstantiateAtPoint`, `CharacterController.SetHeight`, `LayerMask.ToLayer`, `Transform.SetLocalX/Y/Z`.
+- Third party: FastNoiseLite 1.1.1 (MIT, https://github.com/Auburn/FastNoiseLite) in `Runtime/ThirdParty/FastNoiseLite`, wrapped in namespace `Utilities.ThirdParty` so it cannot clash with other copies. Licence in the same folder.
+- EditMode tests for the new extensions.
+
 ## [1.3.1] - 2026-11-20
 
 ### Changed

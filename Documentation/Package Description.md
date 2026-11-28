@@ -1,6 +1,6 @@
 # com.fixer33.utilities - Package Description
 
-Version 1.3.0 (package.json), display name "Utilities", description "Package containing some QoL utilities". Unity 6000.0+. Author Fixer33. MIT license. Git URL: https://github.com/Fixer33/UtilitiesPackage.git
+Version 1.4.0 (package.json), display name "Utilities", description "Package containing some QoL utilities". Unity 6000.0+. Author Fixer33. MIT license. Git URL: https://github.com/Fixer33/UtilitiesPackage.git
 
 Statements marked (assumed) are inferred, not read directly from code. Unclear points are in `Open Questions.md` in this folder.
 
@@ -84,3 +84,7 @@ Added in the Unity Package Manager by Git URL `https://github.com/Fixer33/Utilit
 - Observable is non-serializable: the commented-out `[Serializable]` and `[SerializeField]` in `Observable.cs` are dead code (confirmed by the author); serialization is not supported and not planned.
 - The CHANGELOG lists only 1.3.0 and 1.0.0 (dates in reverse order) and does not mention the extension classes, `SceneRef`, `All`/`Any`, or the Asset-menu tools.
 - README covers only part of the API.
+
+## Added in 1.4.0
+
+Components `Trigger`, `Billboard`, `RaycastFinalPoint` (`Runtime/Components`, GUIDs shared with the game copies), extensions `AudioSourceExtensions`, `ComponentExtensions`, `TransformExtensions`, third-party FastNoiseLite 1.1.1 (`Runtime/ThirdParty/FastNoiseLite`, MIT, namespace `Utilities.ThirdParty`), and the first EditMode tests (`Tests/Editor`). See the Usage Guide sections 3.6 and 3.7.

@@ -1,6 +1,6 @@
 # com.fixer33.utilities - Usage Guide
 
-Package "Utilities" 1.3.0, Unity 6000.0+. Namespaces: `Utilities`, `Utilities.Extensions`, `Utilities.FastConditions` (runtime), `Utilities.Editor` (editor). Things marked (assumed) are inferred, not read directly from code.
+Package "Utilities" 1.4.0, Unity 6000.0+. Namespaces: `Utilities`, `Utilities.Extensions`, `Utilities.FastConditions`, `Utilities.ThirdParty` (runtime), `Utilities.Editor` (editor). Things marked (assumed) are inferred, not read directly from code.
 
 ## 1. Installation
 
@@ -108,6 +108,20 @@ The package has no loader of its own; the `LoadScene` call above is plain Unity 
 - Vectors: `v.WithX(1f)`, `v.WithY(...)`, and `WithZ` for `Vector3`.
 - Buttons (`UnityEngine.UI.Button`): `AddClickListener`, `RemoveClickListener`, `RemoveAllClickListeners`.
 - Null checks (`Utilities.FastConditions`): `All.IsNull(a, b)`, `All.IsNotNull(a, b)`, `Any.IsNull(a, b)`, `Any.IsNotNull(a, b)`.
+
+### 3.6 Components (added in 1.4.0)
+
+| Component | Use |
+|---|---|
+| `Trigger` | Put on an object with trigger colliders (it reads all colliders in children). Events `Entered`/`Exited(Collider)`, filters `EnterCondition`, `ExitCondition`, `RigidbodyCondition`, list `RigidbodiesInside`, and `ContainsPoint(Vector3)` for "is this point inside the volume". |
+| `Billboard` | Turns the object to the main camera every `LateUpdate`: face the camera position or match its forward; X/Y/Z can be locked to the rotation they had when locked. |
+| `RaycastFinalPoint` | Each frame casts a ray forward from `_raycastOrigin` and puts `_finalPoint` at the hit (or at max range). Useful for aim targets and IK look points. |
+
+More extensions (namespace `Utilities.Extensions`): `audioSource.InstantiateAtPoint(position[, rotation])` plays a throwaway copy and destroys it when done; `characterController.SetHeight(h)` keeps the bottom in place; `layerMask.ToLayer()` gives the layer index of a single-layer mask; `transform.SetLocalX/Y/Z(value)`.
+
+### 3.7 FastNoiseLite (third party)
+
+`Utilities.ThirdParty.FastNoiseLite` is FastNoiseLite 1.1.1 by Jordan Peck (MIT, https://github.com/Auburn/FastNoiseLite), unchanged except for the namespace. Use it as in its own docs: `var noise = new FastNoiseLite(seed); noise.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2); float v = noise.GetNoise(x, y);`. A project that also has its own global `FastNoiseLite` class still compiles; delete the duplicate when convenient.
 
 ## 4. Editor windows and menu paths
 
